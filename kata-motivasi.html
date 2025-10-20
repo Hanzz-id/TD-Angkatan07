@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kata-kata & Motivasi - TD Angkatan 07</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c0;
+            --secondary: #fd79a8;
+            --accent: #00cec9;
+            --dark: #1e1e2e;
+            --darker: #12121a;
+            --light: #f5f6fa;
+            --gray: #2d2d44;
+            --success: #00b894;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #12121a, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(30, 30, 46, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--gray);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            filter: drop-shadow(0 0 10px rgba(108, 92, 231, 0.5));
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-welcome {
+            color: #b2b2d8;
+        }
+
+        .user-name {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            padding: 0.7rem 1.5rem;
+            background: rgba(253, 121, 168, 0.2);
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-container {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+            background: rgba(30, 30, 46, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px rgba(108, 92, 231, 0.5));
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            color: #b2b2d8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Write Section */
+        .write-section {
+            background: rgba(30, 30, 46, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .write-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .write-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #d1d1e9;
+        }
+
+        .form-control {
+            padding: 1rem;
+            background: rgba(45, 45, 68, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.3);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Motivations Grid */
+        .motivations-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .motivation-card {
+            background: rgba(30, 30, 46, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .motivation-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .motivation-title {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .motivation-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--light);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            white-space: pre-line;
+        }
+
+        .motivation-author {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .motivation-date {
+            color: #b2b2d8;
+            font-size: 0.9rem;
+        }
+
+        .motivation-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            color: #b2b2d8;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .like-btn:hover {
+            background: rgba(253, 121, 168, 0.1);
+            color: var(--secondary);
+        }
+
+        .like-btn.liked {
+            color: var(--secondary);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #b2b2d8;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .delete-btn:hover {
+            background: rgba(225, 112, 85, 0.1);
+            color: var(--error);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #b2b2d8;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(30, 30, 46, 0.8);
+            border-top: 1px solid var(--gray);
+            margin-top: 3rem;
+        }
+
+        .copyright {
+            color: #7777a5;
+            font-size: 0.9rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            display: none;
+        }
+
+        .notification.error {
+            background: var(--error);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .welcome-section {
+                padding: 2rem 1rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .write-section {
+                padding: 1.5rem;
+            }
+
+            .motivation-author {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .motivation-actions {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="home.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-arrow-left"></i></div>
+                <h1>TD Angkatan 07</h1>
+            </a>
+
+            <div class="nav-links">
+                <a href="kata-motivasi.html" class="nav-link active">Kata & Motivasi</a>
+                <a href="galeri.html" class="nav-link">Galeri Kenangan</a>
+                <a href="info-anggota.html" class="nav-link">Info Anggota</a>
+            </div>
+
+            <div class="user-info">
+                <div class="user-welcome">
+                    Selamat datang, <span class="user-name" id="userName">Anggota</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Keluar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <section class="welcome-section">
+            <div class="welcome-icon">
+                <i class="fas fa-quote-left"></i>
+            </div>
+            <h1>Kata-kata & Motivasi</h1>
+            <p>Bagikan kata-kata inspiratif, motivasi, atau karya tulis Anda dengan sesama anggota TD Angkatan 07. Semua
+                karya akan tersimpan secara permanen.</p>
+        </section>
+
+        <!-- Write Section -->
+        <section class="write-section">
+            <h2><i class="fas fa-pen-fancy"></i> Tulis Kata-kata Motivasi</h2>
+            <form class="write-form" id="motivationForm">
+                <div class="form-group">
+                    <label for="motivationTitle">Judul</label>
+                    <input type="text" id="motivationTitle" class="form-control"
+                        placeholder="Berikan judul untuk kata-kata motivasi Anda" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="motivationContent">Isi Kata-kata Motivasi</label>
+                    <textarea id="motivationContent" class="form-control"
+                        placeholder="Tuliskan kata-kata motivasi, inspirasi, atau karya tulis Anda di sini...&#10;&#10;Tips:&#10;- Gunakan enter untuk membuat paragraf baru&#10;- Tulis dari hati dan pengalaman pribadi&#10;- Bagikan hal yang menginspirasi Anda"
+                        required maxlength="1000"></textarea>
+                    <div style="text-align: right; color: #b2b2d8; font-size: 0.8rem; margin-top: 0.5rem;">
+                        <span id="charCount">0</span>/1000 karakter
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Publikasikan
+                </button>
+            </form>
+        </section>
+
+        <!-- Motivations List -->
+        <section class="motivations-section">
+            <h2 style="margin-bottom: 1.5rem; color: var(--light); display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-feather"></i> Kata-kata dari Anggota
+                <span style="font-size: 1rem; color: #b2b2d8; margin-left: auto;" id="motivationCount">(0 karya)</span>
+            </h2>
+
+            <div class="motivations-grid" id="motivationsContainer">
+                <!-- Motivations will be dynamically added here -->
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-feather"></i>
+                    <h3>Belum ada kata-kata motivasi</h3>
+                    <p>Jadilah yang pertama membagikan inspirasi!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="copyright">
+            &copy; 2023 TD Angkatan 07. Semua karya tersimpan secara permanen.
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const motivationForm = document.getElementById('motivationForm');
+        const motivationsContainer = document.getElementById('motivationsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const userNameElement = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const notification = document.getElementById('notification');
+        const charCount = document.getElementById('charCount');
+        const motivationCount = document.getElementById('motivationCount');
+        const submitBtn = document.getElementById('submitBtn');
+        const motivationContent = document.getElementById('motivationContent');
+
+        // Initialize data
+        let motivations = [];
+
+        // Check login status and load data
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const loggedInUser = sessionStorage.getItem('loggedInUser');
+
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            userNameElement.textContent = loggedInUser;
+            loadMotivations();
+        });
+
+        // Character count for textarea
+        motivationContent.addEventListener('input', () => {
+            charCount.textContent = motivationContent.value.length;
+        });
+
+        // Handle form submission
+        motivationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('motivationTitle').value.trim();
+            const content = document.getElementById('motivationContent').value.trim();
+            const loggedInUser = sessionStorage.getItem('loggedInUser');
+
+            if (title && content) {
+                // Disable submit button
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+
+                const newMotivation = {
+                    id: Date.now(),
+                    title: title,
+                    content: content,
+                    author: loggedInUser,
+                    date: new Date().toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }),
+                    timestamp: new Date().getTime(),
+                    likes: 0,
+                    likedBy: []
+                };
+
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                motivations.unshift(newMotivation);
+                saveMotivations();
+                renderMotivations();
+                motivationForm.reset();
+                charCount.textContent = '0';
+
+                // Show success message
+                showNotification('Kata-kata motivasi berhasil dipublikasikan!', 'success');
+
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Publikasikan';
+            }
+        });
+
+        // Load motivations from localStorage
+        function loadMotivations() {
+            const saved = localStorage.getItem('td07_motivations');
+            if (saved) {
+                motivations = JSON.parse(saved);
+            }
+            renderMotivations();
+        }
+
+        // Render motivations
+        function renderMotivations() {
+            motivationsContainer.innerHTML = '';
+
+            if (motivations.length === 0) {
+                emptyState.style.display = 'block';
+                motivationsContainer.appendChild(emptyState);
+                motivationCount.textContent = '(0 karya)';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            motivationCount.textContent = `(${motivations.length} karya)`;
+
+            // Sort by timestamp (newest first)
+            const sortedMotivations = [...motivations].sort((a, b) => b.timestamp - a.timestamp);
+
+            sortedMotivations.forEach(motivation => {
+                const motivationCard = document.createElement('div');
+                motivationCard.className = 'motivation-card';
+                motivationCard.innerHTML = `
+                    <div class="motivation-title">${motivation.title}</div>
+                    <div class="motivation-content">${motivation.content}</div>
+                    <div class="motivation-author">
+                        <div class="author-info">
+                            <div class="author-avatar">${motivation.author.charAt(0)}</div>
+                            <div>
+                                <div class="author-name">${motivation.author}</div>
+                                <div class="motivation-date">${motivation.date}</div>
+                            </div>
+                        </div>
+                        <div class="motivation-actions">
+                            <button class="like-btn ${isLikedByCurrentUser(motivation) ? 'liked' : ''}" onclick="likeMotivation(${motivation.id})">
+                                <i class="fas fa-heart"></i> <span>${motivation.likes}</span>
+                            </button>
+                            ${motivation.author === sessionStorage.getItem('loggedInUser') ?
+                        `<button class="delete-btn" onclick="deleteMotivation(${motivation.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>` : ''
+                    }
+                        </div>
+                    </div>
+                `;
+                motivationsContainer.appendChild(motivationCard);
+            });
+        }
+
+        // Check if motivation is liked by current user
+        function isLikedByCurrentUser(motivation) {
+            const currentUser = sessionStorage.getItem('loggedInUser');
+            return motivation.likedBy && motivation.likedBy.includes(currentUser);
+        }
+
+        // Like motivation function
+        function likeMotivation(id) {
+            const motivation = motivations.find(m => m.id === id);
+            const currentUser = sessionStorage.getItem('loggedInUser');
+
+            if (!motivation.likedBy) {
+                motivation.likedBy = [];
+            }
+
+            if (motivation.likedBy.includes(currentUser)) {
+                // Unlike
+                motivation.likedBy = motivation.likedBy.filter(user => user !== currentUser);
+                motivation.likes--;
+            } else {
+                // Like
+                motivation.likedBy.push(currentUser);
+                motivation.likes++;
+            }
+
+            saveMotivations();
+            renderMotivations();
+        }
+
+        // Delete motivation function
+        function deleteMotivation(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus kata-kata motivasi ini?')) {
+                motivations = motivations.filter(m => m.id !== id);
+                saveMotivations();
+                renderMotivations();
+                showNotification('Kata-kata motivasi berhasil dihapus!', 'success');
+            }
+        }
+
+        // Save motivations to localStorage
+        function saveMotivations() {
+            localStorage.setItem('td07_motivations', JSON.stringify(motivations));
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+            notification.style.display = 'block';
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Logout function
+        logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('loggedInUser');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>
